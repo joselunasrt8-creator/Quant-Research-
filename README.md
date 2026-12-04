@@ -47,3 +47,27 @@ The initial adapter is designed for development and may use Yahoo Finance via yf
 
 ## Current implementation status
 This repository is an initial application foundation. Market data provider integrations, full-universe security master, authentication, production database, institutional filings, ETF flows, and backtesting are not yet production-ready.
+
+
+## Evidence-first release policy
+
+All models, signals, strategies, and future automation are theoretical until their inputs and outputs have been validated. A score or historical backtest is not proof of an investable edge or future profitability.
+
+Every research module and strategy must expose one of these evidence states:
+- `THEORETICAL`: hypothesis or proposed model; not validated.
+- `DATA_UNVERIFIED`: source, coverage, freshness, or quality has not passed checks.
+- `DATA_VALIDATED`: data passed documented quality checks for the stated use.
+- `BACKTESTED`: historical test completed with assumptions and limitations disclosed.
+- `OUT_OF_SAMPLE_VALIDATED`: independent out-of-sample and walk-forward checks completed.
+- `PAPER_TESTED`: forward simulation completed against live market data without real orders.
+- `PRODUCTION_APPROVED`: documented release criteria and independent review passed.
+
+Evidence states are not interchangeable. A module must not claim a later state without recorded test artifacts, dates, data versions, model versions, and review. No performance or predictive-accuracy claims without reproducible evidence.
+
+## Automation boundary
+
+A trading bot is explicitly out of scope for the current product phase. No brokerage connection, order entry, execution, or automated trading is permitted. Any future proposal requires a separate approval process after data validation, robust backtesting, out-of-sample validation, paper testing, operational risk controls, and legal/compliance review.
+
+## Current capital-preservation policy
+
+MindShift Stage 1 remains controlling: $0 stock purchases; research and reserve accumulation only. Research rankings must never override or modify this policy.
